@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Formulario con ayuda</title>
+<style>
+.tooltip {
+  cursor: pointer;
+  color: blue;
+}
+.error {
+  color: red;
+}
+</style>
+</head>
+<body>
+
+<h2>Registro</h2>
+
+<form id="formulario">
+  Email:
+  <span class="tooltip" title="Introduce un email válido (ej: usuario@gmail.com)">@</span>
+  <br>
+  <input type="text" id="email">
+  <p id="mensaje" class="error"></p>
+
+  <button type="submit">Enviar</button>
+</form>
+
+<script>
+const form = document.getElementById("formulario");
+const email = document.getElementById("email");
+const mensaje = document.getElementById("mensaje");
+
+form.addEventListener("submit", function(e) {
+  e.preventDefault();
+
+  if (email.value === "") {
+    mensaje.textContent = "El email es obligatorio.";
+  } else if (!email.value.includes("@")) {
+    mensaje.textContent = "El email debe contener '@'.";
+  } else if (!email.value.includes(".")) {
+    mensaje.textContent = "El email debe contener un dominio válido.";
+  } else {
+    mensaje.textContent = "Email correcto ✔";
+    mensaje.style.color = "green";
+  }
+});
+</script>
+
+</body>
+</html>
